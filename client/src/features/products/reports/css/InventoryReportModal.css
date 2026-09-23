@@ -1,0 +1,83 @@
+/* עיצוב לקובץ InventoryReportModal */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal-box--inventory-report {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 48rem;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.inventory-report__summary {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 0.75rem;
+}
+
+.inventory-report__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.inventory-report__table-wrapper {
+  overflow-y: auto;
+}
+
+.inventory-report__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.inventory-report__table th,
+.inventory-report__table td {
+  text-align: right;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.inventory-report__table th {
+  color: #6b7280;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+}
+
+.inventory-report__row--low-stock {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.empty-message {
+  color: #6b7280;
+}
+
+.inventory-report__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}

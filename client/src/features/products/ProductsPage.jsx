@@ -8,6 +8,7 @@ import EditProductModal from "./EditProductModal";
 import StockMovementModal from "./StockMovementModal";
 import MovementHistoryModal from "./history/MovementHistoryModal";
 import AllMovementsModal from "./history/AllMovementsModal";
+import InventoryReportModal from "./reports/InventoryReportModal";
 import UserProfileModal from "../auth/UserProfileModal";
 import Button from "../../ui/Button";
 import logo from "../../assets/logo.png";
@@ -39,6 +40,12 @@ function ProductsPage() {
   // showProfile — האם מודאל פרטי המשתמש פתוח
   const [showProfile, setShowProfile] = useState(false);
 
+  // showInventoryReport — האם מודאל דוח המלאי הנוכחי פתוח
+  const [showInventoryReport, setShowInventoryReport] = useState(false);
+
+  // searchTerm — טקסט החיפוש שהמשתמש הקליד
+  const [searchTerm, setSearchTerm] = useState("");
+
   // מחיקת מוצר לפי ID — קורא ל-API דרך ה-hook ואז מרענן את הרשימה
   const handleDelete = async (id) => {
     const confirmed = window.confirm("האם למחוק את המוצר?");
@@ -47,6 +54,17 @@ function ProductsPage() {
     await removeProduct(id);
     refetch();
   };
+
+  // סינון המוצרים בצד הלקוח לפי שם, מק"ט או קטגוריה
+  const filteredProducts = data?.filter((product) => {
+    const term = searchTerm.trim().toLowerCase();
+    if (!term) return true;
+    return (
+      product.name.toLowerCase().includes(term) ||
+      product.sku.toLowerCase().includes(term) ||
+      product.category.toLowerCase().includes(term)
+    );
+  });
 
   return (
     <div className="products-page">
@@ -66,6 +84,7 @@ function ProductsPage() {
               </svg>
             </button>
             <Button label="היסטוריה כללית" variant="neutral" onClick={() => setShowAllMovements(true)} />
+            <Button label="דוח מלאי" variant="neutral" onClick={() => setShowInventoryReport(true)} />
             <Button label="עדכון מלאי" variant="success" onClick={() => setShowStockUpdate(true)} />
             {isAdmin && (
               <Button label="+ הוסף מוצר" variant="primary" onClick={() => setShowAdd(true)} />
@@ -80,10 +99,33 @@ function ProductsPage() {
         {/* מצב שגיאה */}
         {error && <p className="products-page__error">שגיאה: {error}</p>}
 
+        {/* שדה חיפוש מוצרים, עם כפתור לניקוי הטקסט */}
+        {!isLoading && !error && (
+          <div className="products-page__search-wrapper">
+            <input
+              type="text"
+              className="products-page__search"
+              placeholder="חיפוש מוצר לפי שם, מק&quot;ט או קטגוריה..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                className="products-page__search-clear"
+                aria-label="נקה חיפוש"
+                onClick={() => setSearchTerm("")}
+              >
+                ✕
+              </button>
+            )}
+          </div>
+        )}
+
         {/* טבלת המוצרים */}
         {!isLoading && !error && (
           <ProductGrid
-            products={data}
+            products={filteredProducts}
             onEdit={setProductToEdit}
             onDelete={handleDelete}
             onShowHistory={setProductForHistory}
@@ -140,6 +182,11 @@ function ProductsPage() {
 
       {/* מודאל פרטי משתמש — מייל, תאריך הרשמה, יציאה ומחיקת חשבון */}
       {showProfile && <UserProfileModal onClose={() => setShowProfile(false)} />}
+
+      {/* מודאל דוח מלאי נוכחי */}
+      {showInventoryReport && (
+        <InventoryReportModal products={data} onClose={() => setShowInventoryReport(false)} />
+      )}
     </div>
   );
 }

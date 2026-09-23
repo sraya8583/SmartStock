@@ -42,6 +42,36 @@
   color: #dc2626;
 }
 
+.products-page__search-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.products-page__search {
+  width: 100%;
+  padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.95rem;
+}
+
+.products-page__search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.products-page__search-clear:hover {
+  color: #4b5563;
+}
+
 .user-icon-btn {
   display: flex;
   align-items: center;
