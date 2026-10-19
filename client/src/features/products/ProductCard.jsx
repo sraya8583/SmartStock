@@ -6,9 +6,12 @@ import "./css/ProductCard.css";
 function ProductCard({ product, onEdit, onDelete, onShowHistory }) {
   // האם המלאי הנוכחי נמוך מסף המינימום - קובע צבע וסימון אזהרה
   const isLowStock = product.currentStock < product.lowStockThreshold;
+  console.log("product: ", product);
 
   return (
-    <div className={`product-card ${isLowStock ? "product-card--low-stock" : ""}`}>
+    <div
+      className={`product-card ${isLowStock ? "product-card--low-stock" : ""}`}
+    >
       {/* שם + מק"ט + קטגוריה */}
       <div className="product-card__info">
         <div className="product-card__name-row">
@@ -20,16 +23,20 @@ function ProductCard({ product, onEdit, onDelete, onShowHistory }) {
         <p className="product-card__sku">מק"ט: {product.sku}</p>
       </div>
 
-      <span className="product-card__category">
-        {product.category}
-      </span>
+      <span className="product-card__category">{product.category}</span>
 
       {/* מלאי נוכחי + סף מינימום */}
       <div className="product-card__stock">
-        <p className={`product-card__stock-value ${isLowStock ? "product-card__stock-value--low" : ""}`}>
+        <p
+          className={`product-card__stock-value ${
+            isLowStock ? "product-card__stock-value--low" : ""
+          }`}
+        >
           {product.currentStock}
         </p>
-        <p className="product-card__threshold">סף: {product.lowStockThreshold}</p>
+        <p className="product-card__threshold">
+          סף: {product.lowStockThreshold}
+        </p>
       </div>
 
       <p className="product-card__date">
@@ -37,9 +44,27 @@ function ProductCard({ product, onEdit, onDelete, onShowHistory }) {
       </p>
 
       <div className="product-card__actions">
-        <Button label="היסטוריה" variant="text" size="sm" className="product-card__action--muted" onClick={() => onShowHistory(product)} />
-        <Button label="ערוך שם" variant="text" size="sm" className="product-card__action--edit" onClick={() => onEdit(product)} />
-        <Button label="מחק" variant="text" size="sm" className="product-card__action--delete" onClick={() => onDelete(product._id)} />
+        <Button
+          label="היסטוריה"
+          variant="text"
+          size="sm"
+          className="product-card__action--muted"
+          onClick={() => onShowHistory(product)}
+        />
+        <Button
+          label="ערוך שם"
+          variant="text"
+          size="sm"
+          className="product-card__action--edit"
+          onClick={() => onEdit(product)}
+        />
+        <Button
+          label="מחק"
+          variant="text"
+          size="sm"
+          className="product-card__action--delete"
+          onClick={() => onDelete(product._id)}
+        />
       </div>
     </div>
   );

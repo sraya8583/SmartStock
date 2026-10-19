@@ -78,16 +78,37 @@ function ProductsPage() {
               onClick={() => setShowProfile(true)}
               aria-label="פרטי משתמש"
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                 <circle cx="12" cy="7" r="4" />
               </svg>
             </button>
-            <Button label="היסטוריה כללית" variant="neutral" onClick={() => setShowAllMovements(true)} />
+            <Button
+              label="היסטוריה כללית"
+              variant="neutral"
+              onClick={() => setShowAllMovements(true)}
+            />
             <Button label="דוח מלאי" variant="neutral" onClick={() => setShowInventoryReport(true)} />
-            <Button label="עדכון מלאי" variant="success" onClick={() => setShowStockUpdate(true)} />
+            <Button
+              label="עדכון מלאי"
+              variant="success"
+              onClick={() => setShowStockUpdate(true)}
+            />
             {isAdmin && (
-              <Button label="+ הוסף מוצר" variant="primary" onClick={() => setShowAdd(true)} />
+              <Button
+                label="+ הוסף מוצר"
+                variant="primary"
+                onClick={() => setShowAdd(true)}
+              />
             )}
             <img src={logo} alt="SmartStock" className="products-page__logo" />
           </div>
@@ -177,11 +198,16 @@ function ProductsPage() {
 
       {/* מודאל היסטוריה כללית — כל תנועות המלאי של כל המוצרים יחד */}
       {showAllMovements && (
-        <AllMovementsModal products={data} onClose={() => setShowAllMovements(false)} />
+        <AllMovementsModal
+          products={data}
+          onClose={() => setShowAllMovements(false)}
+        />
       )}
 
       {/* מודאל פרטי משתמש — מייל, תאריך הרשמה, יציאה ומחיקת חשבון */}
-      {showProfile && <UserProfileModal onClose={() => setShowProfile(false)} />}
+      {showProfile && (
+        <UserProfileModal onClose={() => setShowProfile(false)} />
+      )}
 
       {/* מודאל דוח מלאי נוכחי */}
       {showInventoryReport && (
