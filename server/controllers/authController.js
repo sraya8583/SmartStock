@@ -17,14 +17,19 @@ function generateToken(user) {
 
 // רישום משתמש חדש - מצפין (hash) את הסיסמה לפני שמירה ב-DB, לא שומרים סיסמה גלויה
 // בהצלחה מחזירים גם טוקן, כדי שהמשתמש ייכנס ישר לדף הבית בלי להתחבר שוב
+// רק מי שקיבל את קוד ההרשמה (REGISTER_CODE שב-.env) יכול להירשם
 const register = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password, registerCode } = req.body;
 
     if (!email || !password) {
       return res
         .status(400)
         .json({ message: "יש להזין אימייל וסיסמה" });
+    }
+
+    if (registerCode !== process.env.REGISTER_CODE) {
+      return res.status(403).json({ message: "קוד הרשמה שגוי" });
     }
 
     const existingUser = await User.findOne({ email });
