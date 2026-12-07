@@ -3,7 +3,7 @@
 async function sendEmail(to, subject, htmlContent) {
   const recipients = Array.isArray(to) ? to : [to];
 
-  await fetch("https://api.brevo.com/v3/smtp/email", {
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -16,6 +16,11 @@ async function sendEmail(to, subject, htmlContent) {
       htmlContent,
     }),
   });
+
+  // אם Brevo החזיר שגיאה (למשל מפתח לא תקין) - זורקים שגיאה כדי שלא נחזיר הצלחה למשתמש
+  if (!response.ok) {
+    throw new Error("שליחת המייל נכשלה: " + response.status);
+  }
 }
 
 module.exports = sendEmail;

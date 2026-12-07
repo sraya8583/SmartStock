@@ -6,12 +6,13 @@ import PasswordInput from "../../ui/PasswordInput";
 import logo from "../../assets/logoText.png";
 import "./css/Auth.css";
 
-// דף הרשמה - יצירת משתמש חדש עם email + password. בהצלחה שומר טוקן ועובר לדף הבית
+// דף הרשמה - יצירת משתמש חדש עם email + password + קוד הרשמה. בהצלחה שומר טוקן ועובר לדף הבית
 function Signup() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [registerCode, setRegisterCode] = useState("");
   const [formError, setFormError] = useState(null);
   const { signup, isLoading, error } = useSignup();
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ function Signup() {
       return;
     }
 
-    const success = await signup({ email, password, username });
+    const success = await signup({ email, password, username, registerCode });
     if (success) {
       navigate("/");
     }
@@ -74,6 +75,16 @@ function Signup() {
           <PasswordInput
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
+            required
+          />
+        </label>
+
+        <label className="auth-form__label">
+          קוד הרשמה
+          <input
+            type="text"
+            value={registerCode}
+            onChange={(e) => setRegisterCode(e.target.value)}
             required
           />
         </label>
