@@ -3,10 +3,9 @@ import "./css/ProductCard.css";
 
 // כרטיס בודד שמציג מוצר אחד, בפריסה אופקית (שורה) - נוח לסריקה מהירה ברשימת מלאי
 // props: product, onEdit (callback לעריכת שם), onDelete (callback למחיקה), onShowHistory (callback לפתיחת היסטוריית מלאי)
-function ProductCard({ product, onEdit, onDelete, onShowHistory }) {
+function ProductCard({ product, onEdit, onDelete, onShowHistory, isAdmin }) {
   // האם המלאי הנוכחי נמוך מסף המינימום - קובע צבע וסימון אזהרה
-  const isLowStock = product.currentStock < product.lowStockThreshold;
-  console.log("product: ", product);
+  const isLowStock = product.currentStock <= product.lowStockThreshold;
 
   return (
     <div
@@ -51,20 +50,20 @@ function ProductCard({ product, onEdit, onDelete, onShowHistory }) {
           className="product-card__action--muted"
           onClick={() => onShowHistory(product)}
         />
-        <Button
-          label="ערוך שם"
+        {isAdmin && <Button
+          label="ערוך מוצר"
           variant="text"
           size="sm"
           className="product-card__action--edit"
           onClick={() => onEdit(product)}
-        />
-        <Button
+        />}
+        {isAdmin && <Button
           label="מחק"
           variant="text"
           size="sm"
           className="product-card__action--delete"
           onClick={() => onDelete(product._id)}
-        />
+        />}
       </div>
     </div>
   );

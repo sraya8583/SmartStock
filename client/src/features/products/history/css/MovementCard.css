@@ -1,62 +1,67 @@
-/* עיצוב לקובץ MovementCard - משותף להיסטוריה הכללית ולהיסטוריה פר-מוצר */
-
-.movement-list {
+.history-header {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  overflow-y: auto;
-  flex: 1;
-  min-height: 0;
-}
-
-.movement-card {
-  display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  font-size: 0.875rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
-  padding: 0.75rem;
+  margin-bottom: 1rem;
 }
+.history-header__title { margin: 0; color: #172554; font-size: 1.25rem; }
+.history-header__subtitle { margin: 0.35rem 0 0; color: #64748b; font-size: 0.88rem; }
+.history-header__count { padding: 0.4rem 0.7rem; color: #334155; background: #f1f5f9; border-radius: 999px; font-size: 0.78rem; white-space: nowrap; }
 
-.movement-card__field {
+.history-summary { display: flex; gap: 0.7rem; margin-bottom: 1rem; }
+.history-summary > div {
   display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  min-width: 6rem;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.6rem;
+  font-size: 0.8rem;
 }
+.history-summary strong { color: #0f172a; font-size: 1rem; }
+.history-summary__in { color: #15803d !important; }
+.history-summary__out { color: #b91c1c !important; }
 
-.movement-card__field--note {
-  flex: 1 1 10rem;
+.history-empty, .loading-message, .error-message {
+  margin: 0.5rem 0;
+  padding: 1rem;
+  color: #64748b;
+  background: #f8fafc;
+  border-radius: 0.6rem;
+  text-align: center;
 }
+.error-message { color: #b91c1c; background: #fef2f2; }
 
-.movement-card__label {
-  font-size: 0.6875rem;
-  color: #9ca3af;
-}
+.movement-list { display: flex; flex: 1; flex-direction: column; gap: 0.65rem; min-height: 0; overflow-y: auto; padding: 0.1rem 0.2rem 0.1rem 0; }
+.movement-card { padding: 0.85rem 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.7rem; }
+.movement-card__top, .movement-card__identity, .movement-card__change, .movement-card__details, .movement-card__balance { display: flex; align-items: center; }
+.movement-card__top { justify-content: space-between; gap: 1rem; }
+.movement-card__identity { flex-wrap: wrap; gap: 0.6rem; }
+.movement-card__product { display: flex; flex-direction: column; gap: 0.12rem; color: #1e293b; font-size: 0.88rem; }
+.movement-card__product span { color: #94a3b8; font-size: 0.72rem; }
+.movement-card__type { padding: 0.28rem 0.55rem; border-radius: 999px; font-size: 0.72rem; }
+.movement-card__type--in { color: #166534; background: #dcfce7; }
+.movement-card__type--out { color: #991b1b; background: #fee2e2; }
+.movement-card__change { flex-direction: column; align-items: flex-end; gap: 0.2rem; white-space: nowrap; }
+.movement-card__change strong { font-size: 1.05rem; }
+.movement-card__change time { color: #64748b; font-size: 0.75rem; }
+.movement-card__quantity--negative { color: #b91c1c; }
+.movement-card__quantity--positive { color: #15803d; }
+.movement-card__details { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px solid #f1f5f9; }
+.movement-card__balance { gap: 0.45rem; color: #64748b; font-size: 0.75rem; }
+.movement-card__balance strong { color: #1e293b; font-size: 0.88rem; }
+.movement-card__balance span[aria-hidden="true"] { color: #94a3b8; }
+.movement-card__actor { color: #64748b; font-size: 0.75rem; }
+.movement-card__note { margin: 0.55rem 0 0; color: #475569; font-size: 0.8rem; }
 
-.movement-card__value {
-  color: #1f2937;
-  white-space: nowrap;
-}
-
-.movement-card__field--note .movement-card__value {
-  white-space: normal;
-  color: #6b7280;
-}
-
-.movement-card__product-sku {
-  color: #9ca3af;
-}
-
-.movement-card__quantity {
-  font-weight: 600;
-}
-
-.movement-card__quantity--negative {
-  color: #dc2626;
-}
-
-.movement-card__quantity--positive {
-  color: #16a34a;
+@media (max-width: 600px) {
+  .movement-card { padding: 0.75rem; }
+  .movement-card__top { align-items: flex-start; }
+  .movement-card__details { align-items: flex-start; }
+  .movement-card__balance { flex-wrap: wrap; }
 }

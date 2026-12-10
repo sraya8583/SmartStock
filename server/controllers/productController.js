@@ -32,6 +32,14 @@ const updateProduct = async (req, res) => {
   try {
     const { currentStock, ...allowedUpdates } = req.body;
 
+    if (allowedUpdates.lowStockThreshold !== undefined) {
+      const threshold = Number(allowedUpdates.lowStockThreshold);
+      if (!Number.isInteger(threshold) || threshold < 0) {
+        return res.status(400).json({ message: "סף המלאי חייב להיות מספר שלם שאינו שלילי" });
+      }
+      allowedUpdates.lowStockThreshold = threshold;
+    }
+
     const updates = {
       ...allowedUpdates,
       updatedAt: Date.now(),

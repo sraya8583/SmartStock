@@ -53,3 +53,6 @@
   color: #dc2626;
   font-size: 0.75rem;
 }
+
+.edit-product__label { color: #374151; font-size: 0.875rem; font-weight: 600; margin-bottom: -0.5rem; }
+.edit-product__hint { color: #6b7280; font-size: 0.75rem; }

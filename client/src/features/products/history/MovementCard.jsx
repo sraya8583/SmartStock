@@ -9,66 +9,40 @@ function MovementCard({ movement, showProduct = false }) {
   const balanceBefore = movement.resultingBalance - movement.quantity;
 
   return (
-    <div className="movement-card">
-      <div className="movement-card__field">
-        <span className="movement-card__label">תאריך</span>
-        <span className="movement-card__value">
-          {new Date(movement.date).toLocaleString("he-IL")}
-        </span>
-      </div>
-
-      {showProduct && (
-        <div className="movement-card__field">
-          <span className="movement-card__label">מוצר</span>
-          {/* productId הגיע populated מהשרת - אובייקט עם name/sku, לא סתם מזהה */}
-          <span className="movement-card__value">
-            {movement.productId?.name ?? "מוצר נמחק"}
-            <span className="movement-card__product-sku"> ({movement.productId?.sku ?? "—"})</span>
+    <article className="movement-card">
+      <div className="movement-card__top">
+        <div className="movement-card__identity">
+          {showProduct && (
+            <div className="movement-card__product">
+              <strong>{movement.productId?.name ?? "מוצר נמחק"}</strong>
+              <span>{movement.productId?.sku ?? "—"}</span>
+            </div>
+          )}
+          <span className={`movement-card__type ${movement.quantity < 0 ? "movement-card__type--out" : "movement-card__type--in"}`}>
+            {movementTypeLabels[movement.type] ?? movement.type}
           </span>
         </div>
-      )}
+        <div className="movement-card__change">
+          <strong className={movement.quantity < 0 ? "movement-card__quantity--negative" : "movement-card__quantity--positive"}>
+            {movement.quantity > 0 ? `+${movement.quantity}` : movement.quantity}
+          </strong>
+          <time dateTime={movement.date}>{new Date(movement.date).toLocaleString("he-IL")}</time>
+        </div>
+      </div>
 
-      <div className="movement-card__field">
-        <span className="movement-card__label">סוג תנועה</span>
-        <span className="movement-card__value">
-          {movementTypeLabels[movement.type] ?? movement.type}
+      <div className="movement-card__details">
+        <div className="movement-card__balance">
+          <span>מלאי לפני</span><strong>{balanceBefore}</strong>
+          <span aria-hidden="true">←</span>
+          <span>מלאי אחרי</span><strong>{movement.resultingBalance}</strong>
+        </div>
+        <span className="movement-card__actor">
+          בוצע על ידי {movement.performedBy?.username ?? movement.performedBy?.email ?? "—"}
         </span>
       </div>
 
-      <div className="movement-card__field">
-        <span className="movement-card__label">כמות לפני</span>
-        <span className="movement-card__value">{balanceBefore}</span>
-      </div>
-
-      <div className="movement-card__field">
-        <span className="movement-card__label">שינוי</span>
-        <span
-          className={`movement-card__value movement-card__quantity ${
-            movement.quantity < 0 ? "movement-card__quantity--negative" : "movement-card__quantity--positive"
-          }`}
-        >
-          {movement.quantity > 0 ? `+${movement.quantity}` : movement.quantity}
-        </span>
-      </div>
-
-      <div className="movement-card__field">
-        <span className="movement-card__label">כמות אחרי</span>
-        <span className="movement-card__value">{movement.resultingBalance}</span>
-      </div>
-
-      <div className="movement-card__field">
-        <span className="movement-card__label">בוצע על ידי</span>
-        {/* performedBy הגיע populated עם username/email - מציגים שם משתמש, ונופלים לאימייל רק אם אין שם */}
-        <span className="movement-card__value">
-          {movement.performedBy?.username ?? movement.performedBy?.email ?? "—"}
-        </span>
-      </div>
-
-      <div className="movement-card__field movement-card__field--note">
-        <span className="movement-card__label">הערה</span>
-        <span className="movement-card__value">{movement.note || "—"}</span>
-      </div>
-    </div>
+      {movement.note && <p className="movement-card__note">{movement.note}</p>}
+    </article>
   );
 }
 

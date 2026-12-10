@@ -16,6 +16,7 @@ function AllMovementsModal({ products, onClose }) {
 
   // selectedProductIds - מזהי המוצרים שנבחרו לסינון. מערך ריק = מציגים הכל
   const [selectedProductIds, setSelectedProductIds] = useState([]);
+  const [filterSearch, setFilterSearch] = useState("");
 
   // dateFrom/dateTo - הערכים שהמשתמש מקליד בשדות התאריך, עוד לפני לחיצה על "חפש"
   const [dateFrom, setDateFrom] = useState("");
@@ -67,62 +68,99 @@ function AllMovementsModal({ products, onClose }) {
     .filter((movement) => movement.quantity < 0)
     .reduce((sum, movement) => sum + Math.abs(movement.quantity), 0);
 
+  const visibleProducts = products.filter((product) => {
+    const term = filterSearch.trim().toLocaleLowerCase("he-IL");
+    return !term || [product.name, product.sku, product.category]
+      .some((value) => value?.toLocaleLowerCase("he-IL").includes(term));
+  });
+
   return (
     // רקע כהה מאחורי המודאל
     <div className="modal-overlay">
       <div className="modal-box--all-movements">
-        <h2 className="modal-title">היסטוריית מלאי - כל המוצרים</h2>
+        <header className="history-header">
+          <div>
+            <h2 className="history-header__title">היסטוריית תנועות</h2>
+            <p className="history-header__subtitle">כל כניסות והוצאות המלאי במקום אחד</p>
+          </div>
+        </header>
 
-        {/* תגיות סינון לפי מוצר - multi-select, לחיצה חוזרת מבטלת בחירה */}
-        <div className="filter-tags">
-          {products.map((product) => {
-            const isSelected = selectedProductIds.includes(product._id);
-            return (
-              <button
-                key={product._id}
-                type="button"
-                onClick={() => toggleProduct(product._id)}
-                className={`filter-tag ${isSelected ? "filter-tag--selected" : ""}`}
-              >
-                {product.name}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* סינון לפי טווח תאריכים - מופעל רק בלחיצה על "חפש", לא בזמן הקלדה */}
-        <div className="date-filter">
-          <label className="date-filter__field">
-            מתאריך
-            <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
-          </label>
-          <label className="date-filter__field">
-            עד תאריך
-            <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
-          </label>
-          <Button
-            label="חפש"
-            variant="primary"
-            size="sm"
-            className="date-filter__search-button"
-            onClick={() => {
-              setAppliedDateFrom(dateFrom);
-              setAppliedDateTo(dateTo);
-            }}
+        <section className="history-filters" aria-label="סינון היסטוריית תנועות">
+          <div className="history-filters__heading">
+            <strong>סינון לפי מוצר</strong>
+            <span>{selectedProductIds.length ? `${selectedProductIds.length} נבחרו` : "כל המוצרים"}</span>
+          </div>
+          <input
+            type="search"
+            className="history-filters__search"
+            aria-label="חיפוש מוצר בסינון ההיסטוריה"
+            placeholder="חיפוש לפי שם, מק״ט או קטגוריה"
+            value={filterSearch}
+            onChange={(e) => setFilterSearch(e.target.value)}
           />
-        </div>
+          {/* לחיצה חוזרת מבטלת בחירה; ללא בחירה מוצגים כל המוצרים */}
+          <div className="filter-tags">
+            <button
+              type="button"
+              onClick={() => setSelectedProductIds([])}
+              className={`filter-tag ${selectedProductIds.length === 0 ? "filter-tag--selected" : ""}`}
+              aria-pressed={selectedProductIds.length === 0}
+            >
+              כל המוצרים
+            </button>
+            {visibleProducts.map((product) => {
+              const isSelected = selectedProductIds.includes(product._id);
+              return (
+                <button
+                  key={product._id}
+                  type="button"
+                  onClick={() => toggleProduct(product._id)}
+                  className={`filter-tag ${isSelected ? "filter-tag--selected" : ""}`}
+                  aria-pressed={isSelected}
+                >
+                  {product.name}
+                </button>
+              );
+            })}
+          </div>
+          {visibleProducts.length === 0 && <p className="history-filters__empty">לא נמצאו מוצרים בחיפוש.</p>}
+
+          {/* שינוי התאריכים מוחל לאחר לחיצה על הכפתור */}
+          <div className="date-filter">
+            <label className="date-filter__field">
+              <span>מתאריך</span>
+              <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
+            </label>
+            <label className="date-filter__field">
+              <span>עד תאריך</span>
+              <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
+            </label>
+            <Button
+              label="הצג תוצאות"
+              variant="primary"
+              size="sm"
+              className="date-filter__search-button"
+              onClick={() => {
+                setAppliedDateFrom(dateFrom);
+                setAppliedDateTo(dateTo);
+              }}
+            />
+          </div>
+        </section>
 
         {isLoading && <p className="loading-message">טוען היסטוריה...</p>}
         {error && <p className="error-message">שגיאה: {error}</p>}
 
         {!isLoading && !error && (
-          <p className="movements-summary">
-            סה"כ {filteredMovements.length} תנועות — כניסות: +{totalIn}, יציאות: -{totalOut}
-          </p>
+          <div className="history-summary history-summary--totals">
+            <div><span>תנועות</span><strong>{filteredMovements.length}</strong></div>
+            <div><span>כניסות</span><strong className="history-summary__in">+{totalIn}</strong></div>
+            <div><span>יציאות</span><strong className="history-summary__out">−{totalOut}</strong></div>
+          </div>
         )}
 
         {!isLoading && !error && filteredMovements.length === 0 && (
-          <p className="empty-message">אין תנועות מלאי להצגה.</p>
+          <p className="history-empty">לא נמצאו תנועות בטווח ובסינון שבחרת.</p>
         )}
 
         {!isLoading && !error && filteredMovements.length > 0 && (
@@ -133,7 +171,7 @@ function AllMovementsModal({ products, onClose }) {
           </div>
         )}
 
-        <Button label="סגור" variant="secondary" className="modal-close-button" onClick={onClose} />
+        <Button label="סגור" variant="secondary" className="history-close" onClick={onClose} />
       </div>
     </div>
   );

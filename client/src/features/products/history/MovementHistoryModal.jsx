@@ -13,15 +13,24 @@ function MovementHistoryModal({ product, onClose }) {
     // רקע כהה מאחורי המודאל
     <div className="modal-overlay">
       <div className="modal-box--history">
-        <h2 className="modal-title">
-          היסטוריית מלאי - {product.name}
-        </h2>
+        <header className="history-header">
+          <div>
+            <h2 className="history-header__title">תנועות מלאי</h2>
+            <p className="history-header__subtitle">{product.name} · מק״ט {product.sku}</p>
+          </div>
+          <span className="history-header__count">{movements.length} תנועות</span>
+        </header>
+
+        <div className="history-summary">
+          <div><span>מלאי נוכחי</span><strong>{product.currentStock}</strong></div>
+          <div><span>סף התראה</span><strong>{product.lowStockThreshold}</strong></div>
+        </div>
 
         {isLoading && <p className="loading-message">טוען היסטוריה...</p>}
         {error && <p className="error-message">שגיאה: {error}</p>}
 
         {!isLoading && !error && movements.length === 0 && (
-          <p className="empty-message">אין עדיין תנועות מלאי למוצר הזה.</p>
+          <p className="history-empty">עדיין לא נרשמו תנועות למוצר הזה.</p>
         )}
 
         {!isLoading && !error && movements.length > 0 && (
@@ -32,7 +41,7 @@ function MovementHistoryModal({ product, onClose }) {
           </div>
         )}
 
-        <Button label="סגור" variant="secondary" className="modal-close-button" onClick={onClose} />
+        <Button label="סגור" variant="secondary" className="history-close" onClick={onClose} />
       </div>
     </div>
   );

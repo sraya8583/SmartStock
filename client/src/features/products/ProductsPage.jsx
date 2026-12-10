@@ -150,6 +150,7 @@ function ProductsPage() {
             onEdit={setProductToEdit}
             onDelete={handleDelete}
             onShowHistory={setProductForHistory}
+            isAdmin={isAdmin}
           />
         )}
       </div>

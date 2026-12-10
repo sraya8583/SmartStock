@@ -3,7 +3,7 @@ import "./css/ProductGrid.css";
 
 // רשת שמציגה את כל המוצרים ככרטיסים
 // props: products (מערך), onEdit (callback לעריכה), onDelete (callback למחיקה), onShowHistory (callback לפתיחת היסטוריה)
-function ProductGrid({ products, onEdit, onDelete, onShowHistory }) {
+function ProductGrid({ products, onEdit, onDelete, onShowHistory, isAdmin }) {
   if (products.length === 0) {
     return <p className="product-grid__empty">אין מוצרים להצגה.</p>;
   }
@@ -17,6 +17,7 @@ function ProductGrid({ products, onEdit, onDelete, onShowHistory }) {
           onEdit={onEdit}
           onDelete={onDelete}
           onShowHistory={onShowHistory}
+          isAdmin={isAdmin}
         />
       ))}
     </div>

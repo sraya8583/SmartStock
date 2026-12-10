@@ -1,46 +1,31 @@
-/* עיצוב לקובץ MovementHistoryModal */
-
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 50;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.48);
 }
 
 .modal-box--history {
-  background-color: #fff;
-  border-radius: 0.5rem;
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-  padding: 1.5rem;
-  width: 100%;
-  max-width: 42rem;
-  max-height: 80vh;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 44rem;
+  max-height: 86vh;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
 }
 
-.modal-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #1f2937;
-  margin-bottom: 1rem;
-}
+.history-close { align-self: flex-start; margin-top: 1rem; }
 
-.loading-message {
-  color: #6b7280;
-}
-
-.error-message {
-  color: #dc2626;
-}
-
-.empty-message {
-  color: #6b7280;
-}
-
-.modal-close-button {
-  margin-top: 1rem;
+@media (max-width: 600px) {
+  .modal-box--history { padding: 1.1rem; }
+  .history-summary { gap: 0.4rem; }
+  .history-summary > div { flex-direction: column; align-items: flex-start; }
 }
