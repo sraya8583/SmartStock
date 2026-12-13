@@ -1,4 +1,4 @@
-import { getAuthHeaders } from "../authHeaders";
+import { authFetch } from "../authHeaders";
 
 const API_URL = "http://localhost:5000/auth";
 
@@ -68,7 +68,7 @@ export async function resetPassword({ token, password }) {
 
 // שליפת פרטי המשתמש המחובר (מייל + תאריך הרשמה + שם משתמש)
 export async function fetchProfile() {
-  const response = await fetch(`${API_URL}/me`, { headers: getAuthHeaders() });
+  const response = await authFetch(`${API_URL}/me`);
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
     throw new Error(data.message || "שליפת פרטי המשתמש נכשלה");
@@ -78,10 +78,7 @@ export async function fetchProfile() {
 
 // מחיקת המשתמש המחובר
 export async function deleteAccount() {
-  const response = await fetch(`${API_URL}/me`, {
-    method: "DELETE",
-    headers: getAuthHeaders(),
-  });
+  const response = await authFetch(`${API_URL}/me`, { method: "DELETE" });
 
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));

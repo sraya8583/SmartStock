@@ -1,10 +1,10 @@
-import { getAuthHeaders } from "../authHeaders";
+import { authFetch } from "../authHeaders";
 
 const API_URL = "http://localhost:5000/api/products";
 
 // שליפת כל המוצרים מהשרת
 export async function fetchProducts() {
-  const response = await fetch(API_URL, { headers: getAuthHeaders() });
+  const response = await authFetch(API_URL);
 
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
@@ -16,9 +16,9 @@ export async function fetchProducts() {
 
 // הוספת מוצר חדש
 export async function createProduct(productData) {
-  const response = await fetch(API_URL, {
+  const response = await authFetch(API_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...getAuthHeaders() },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(productData),
   });
 
@@ -32,9 +32,9 @@ export async function createProduct(productData) {
 
 // עדכון מוצר קיים (למשל שינוי שם)
 export async function updateProduct(id, updates) {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await authFetch(`${API_URL}/${id}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json", ...getAuthHeaders() },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(updates),
   });
 
@@ -48,9 +48,8 @@ export async function updateProduct(id, updates) {
 
 // מחיקת מוצר לפי ID
 export async function deleteProduct(id) {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await authFetch(`${API_URL}/${id}`, {
     method: "DELETE",
-    headers: getAuthHeaders(),
   });
 
   if (!response.ok) {
@@ -61,9 +60,9 @@ export async function deleteProduct(id) {
 
 // עדכון מלאי (הכנסה/לקיחה) - מפעיל את recordStockMovement בשרת
 export async function recordStockMovement(productId, movementData) {
-  const response = await fetch(`${API_URL}/${productId}/movement`, {
+  const response = await authFetch(`${API_URL}/${productId}/movement`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...getAuthHeaders() },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(movementData),
   });
 

@@ -22,28 +22,13 @@
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
 }
 
-.history-filters { flex-shrink: 0; margin-bottom: 1rem; padding: 0.9rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; }
-.history-filters__heading { display: flex; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.65rem; color: #334155; font-size: 0.82rem; }
-.history-filters__heading span { color: #64748b; font-weight: 400; }
 .history-filters__search { width: 100%; margin-bottom: 0.6rem; padding: 0.5rem 0.65rem; color: #1e293b; background: #fff; border: 1px solid #cbd5e1; border-radius: 0.45rem; font: inherit; font-size: 0.82rem; }
 .history-filters__search:focus-visible { outline: 3px solid #bfdbfe; outline-offset: 2px; }
-.history-filters__empty { margin: 0 0 0.7rem; color: #64748b; font-size: 0.8rem; }
-.filter-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; max-height: 5rem; overflow-y: auto; margin-bottom: 0.75rem; }
-.filter-tag { padding: 0.35rem 0.65rem; color: #475569; background: #fff; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 0.75rem; cursor: pointer; }
-.filter-tag:hover { background: #eff6ff; border-color: #93c5fd; }
-.filter-tag--selected { color: #fff; background: #1d4ed8; border-color: #1d4ed8; }
-.filter-tag--selected:hover { background: #1e40af; }
-.filter-tag:focus-visible, .date-filter__field input:focus-visible { outline: 3px solid #bfdbfe; outline-offset: 2px; }
-
-.date-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.65rem; }
-.date-filter__field { display: flex; flex: 1; flex-direction: column; gap: 0.3rem; min-width: 9rem; color: #475569; font-size: 0.75rem; }
-.date-filter__field input { width: 100%; padding: 0.5rem 0.65rem; color: #1e293b; background: #fff; border: 1px solid #cbd5e1; border-radius: 0.45rem; font: inherit; font-size: 0.85rem; }
-.date-filter__search-button { min-height: 2.25rem; }
+.history-search { flex-shrink: 0; margin-bottom: 1rem; }
 .history-summary--totals { margin-bottom: 0.8rem; }
 .history-close { align-self: flex-start; margin-top: 1rem; }
 
 @media (max-width: 600px) {
   .modal-box--all-movements { padding: 1.1rem; }
   .history-summary--totals > div { flex-direction: column; align-items: flex-start; }
-  .date-filter__search-button { width: 100%; justify-content: center; }
 }

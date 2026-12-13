@@ -199,10 +199,7 @@ function ProductsPage() {
 
       {/* מודאל היסטוריה כללית — כל תנועות המלאי של כל המוצרים יחד */}
       {showAllMovements && (
-        <AllMovementsModal
-          products={data}
-          onClose={() => setShowAllMovements(false)}
-        />
+        <AllMovementsModal onClose={() => setShowAllMovements(false)} />
       )}
 
       {/* מודאל פרטי משתמש — מייל, תאריך הרשמה, יציאה ומחיקת חשבון */}

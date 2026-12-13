@@ -3,11 +3,11 @@ import useRecordStockMovement from "../../hooks/products/useRecordStockMovement"
 import Button from "../../ui/Button";
 import "./css/StockMovementModal.css";
 
-// מודאל לעדכון מלאי - הכנסה (restock) או לקיחה (sale) ממוצר קיים
+// מודאל לעדכון מלאי - הכנסה (restock) או הוצאה (withdrawal) ממוצר קיים
 // עובד מול POST /api/products/:id/movement שמפעיל את recordStockMovement בשרת
 // props: products (מערך המוצרים לבחירה), onClose (סגירת המודאל), onSuccess (רענון רשימת המוצרים אחרי הצלחה)
 function StockMovementModal({ products, onClose, onSuccess }) {
-  // activeTab: "in" = הכנסה למלאי (restock), "out" = לקיחה מהמלאי (sale)
+  // activeTab: "in" = הכנסה למלאי (restock), "out" = הוצאה מהמלאי (withdrawal)
   const [activeTab, setActiveTab] = useState("in");
   const [productId, setProductId] = useState(products[0]?._id ?? "");
   const [productSearch, setProductSearch] = useState("");
@@ -30,7 +30,7 @@ function StockMovementModal({ products, onClose, onSuccess }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const type = activeTab === "in" ? "restock" : "sale";
+    const type = activeTab === "in" ? "restock" : "withdrawal";
     // כמות מסומנת (signed): חיובית בהכנסה, שלילית בלקיחה - כמו ב-recordStockMovement בשרת
     const signedQuantity = activeTab === "in" ? Number(quantity) : -Number(quantity);
 

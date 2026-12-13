@@ -147,6 +147,18 @@ const createMovement = async (req, res) => {
   try {
     const { type, quantity, note } = req.body;
 
+    // ולידציה: סוג תנועה מוכר, כמות שלמה שאינה אפס, והסימן תואם לסוג התנועה
+    // (withdrawal = הוצאה, שלילי; restock/return = הכנסה, חיובי; adjustment - כל כיוון)
+    if (!["withdrawal", "return", "restock", "adjustment"].includes(type)) {
+      return res.status(400).json({ message: "סוג תנועה לא תקין" });
+    }
+    if (!Number.isInteger(quantity) || quantity === 0) {
+      return res.status(400).json({ message: "הכמות חייבת להיות מספר שלם שונה מאפס" });
+    }
+    if ((type === "withdrawal" && quantity > 0) || ((type === "restock" || type === "return") && quantity < 0)) {
+      return res.status(400).json({ message: "כיוון הכמות אינו תואם לסוג התנועה" });
+    }
+
     const updatedProduct = await recordStockMovement(
       req.params.id,
       type,
