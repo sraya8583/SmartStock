@@ -202,7 +202,7 @@ function ProductsPage() {
         <AllMovementsModal onClose={() => setShowAllMovements(false)} />
       )}
 
-      {/* מודאל פרטי משתמש — מייל, תאריך הרשמה, יציאה ומחיקת חשבון */}
+      {/* מודאל פרטי משתמש — מייל, תאריך הרשמה ויציאה */}
       {showProfile && (
         <UserProfileModal onClose={() => setShowProfile(false)} />
       )}

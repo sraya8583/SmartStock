@@ -90,20 +90,6 @@ const getMe = async (req, res) => {
   }
 };
 
-// מוחקת את המשתמש המחובר - מזוהה לפי req.user.id שהגיע מהטוקן
-const deleteMe = async (req, res) => {
-  try {
-    const deletedUser = await User.findByIdAndDelete(req.user.id);
-    if (!deletedUser) {
-      return res.status(404).json({ message: "משתמש לא נמצא" });
-    }
-
-    res.status(200).json({ message: "המשתמש נמחק בהצלחה" });
-  } catch (error) {
-    res.status(500).json({ message: "מחיקת המשתמש נכשלה" });
-  }
-};
-
 // שכחתי סיסמה - מייצרת טוקן זמני ושולחת מייל עם לינק לאיפוס
 // מחזירים הודעת הצלחה גם אם המייל לא נמצא, כדי לא לחשוף אילו מיילים רשומים במערכת
 const forgotPassword = async (req, res) => {
@@ -163,7 +149,6 @@ module.exports = {
   register,
   login,
   getMe,
-  deleteMe,
   forgotPassword,
   resetPassword,
 };

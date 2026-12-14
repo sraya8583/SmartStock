@@ -75,15 +75,3 @@ export async function fetchProfile() {
   }
   return response.json();
 }
-
-// מחיקת המשתמש המחובר
-export async function deleteAccount() {
-  const response = await authFetch(`${API_URL}/me`, { method: "DELETE" });
-
-  if (!response.ok) {
-    const data = await response.json().catch(() => ({}));
-    throw new Error(data.message || "מחיקת המשתמש נכשלה");
-  }
-
-  return response.json();
-}
