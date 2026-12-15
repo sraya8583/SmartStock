@@ -1,5 +1,5 @@
 import { useState } from "react";
-import useRecordStockMovement from "../../hooks/products/useRecordStockMovement";
+import useStockMovement from "../../hooks/products/useStockMovement";
 import Button from "../../ui/Button";
 import "./css/StockMovementModal.css";
 
@@ -14,7 +14,7 @@ function StockMovementModal({ products, onClose, onSuccess }) {
   const [note, setNote] = useState("");
   const [successMessage, setSuccessMessage] = useState(null);
 
-  const { recordMovement, isLoading: isSubmitting, error } = useRecordStockMovement();
+  const { recordMovement, isLoading: isSubmitting, error } = useStockMovement();
 
   const selectedProduct = products.find((product) => product._id === productId);
 

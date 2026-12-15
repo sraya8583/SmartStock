@@ -1,5 +1,5 @@
 import { useState } from "react";
-import useUpdateProduct from "../../hooks/products/useUpdateProduct";
+import useEditProduct from "../../hooks/products/useEditProduct";
 import Button from "../../ui/Button";
 import "./css/EditProductModal.css";
 
@@ -8,7 +8,7 @@ import "./css/EditProductModal.css";
 function EditProductModal({ product, onClose, onSaved }) {
   const [name, setName] = useState(product.name);
   const [lowStockThreshold, setLowStockThreshold] = useState(String(product.lowStockThreshold ?? 5));
-  const { editProduct, isLoading, error } = useUpdateProduct();
+  const { editProduct, isLoading, error } = useEditProduct();
 
   const handleSubmit = async (e) => {
     e.preventDefault();

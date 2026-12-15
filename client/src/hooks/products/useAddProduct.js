@@ -3,7 +3,7 @@ import { createProduct } from "../../services/products/productsApi";
 
 // Hook שאחראי על הוספת מוצר חדש
 // מחזיר: addProduct (פונקציה לביצוע הבקשה, מחזירה true/false להצלחה), isLoading, error
-function useCreateProduct() {
+function useAddProduct() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -25,4 +25,4 @@ function useCreateProduct() {
   return { addProduct, isLoading, error };
 }
 
-export default useCreateProduct;
+export default useAddProduct;

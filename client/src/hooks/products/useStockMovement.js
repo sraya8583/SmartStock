@@ -3,7 +3,7 @@ import { recordStockMovement } from "../../services/products/productsApi";
 
 // Hook שאחראי על עדכון מלאי (הכנסה/לקיחה) עבור מוצר קיים
 // מחזיר: recordMovement (פונקציה לביצוע הבקשה, מחזירה true/false להצלחה), isLoading, error
-function useRecordStockMovement() {
+function useStockMovement() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -25,4 +25,4 @@ function useRecordStockMovement() {
   return { recordMovement, isLoading, error };
 }
 
-export default useRecordStockMovement;
+export default useStockMovement;

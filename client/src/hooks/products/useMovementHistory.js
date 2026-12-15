@@ -3,7 +3,7 @@ import { fetchProductMovements } from "../../services/products/movementsApi";
 
 // Hook שאחראי על שליפת היסטוריית תנועות המלאי של מוצר מסוים
 // מחזיר: data (מערך התנועות), isLoading, error, refetch
-function useMovements(productId) {
+function useMovementHistory(productId) {
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -29,4 +29,4 @@ function useMovements(productId) {
   return { data, isLoading, error, refetch: loadMovements };
 }
 
-export default useMovements;
+export default useMovementHistory;

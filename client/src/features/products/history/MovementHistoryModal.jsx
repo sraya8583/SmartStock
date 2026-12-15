@@ -1,4 +1,4 @@
-import useMovements from "../../../hooks/products/useMovements";
+import useMovementHistory from "../../../hooks/products/useMovementHistory";
 import MovementCard from "./MovementCard";
 import Button from "../../../ui/Button";
 import "./css/MovementHistoryModal.css";
@@ -7,7 +7,7 @@ import "./css/MovementHistoryModal.css";
 // שולף נתונים מ-GET /api/products/:id/movements
 // props: product (המוצר שעבורו מוצגת ההיסטוריה), onClose
 function MovementHistoryModal({ product, onClose }) {
-  const { data: movements, isLoading, error } = useMovements(product._id);
+  const { data: movements, isLoading, error } = useMovementHistory(product._id);
 
   return (
     // רקע כהה מאחורי המודאל

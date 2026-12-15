@@ -1,5 +1,5 @@
 import { useState } from "react";
-import useCreateProduct from "../../hooks/products/useCreateProduct";
+import useAddProduct from "../../hooks/products/useAddProduct";
 import Button from "../../ui/Button";
 import "./css/AddProductModal.css";
 
@@ -14,7 +14,7 @@ function AddProductModal({ onClose, onSaved }) {
     lowStockThreshold: "",
   });
 
-  const { addProduct, isLoading, error } = useCreateProduct();
+  const { addProduct, isLoading, error } = useAddProduct();
 
   // עדכון ערך שדה בטופס לפי שם השדה
   const handleChange = (e) => {
