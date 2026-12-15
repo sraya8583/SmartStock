@@ -148,14 +148,14 @@ const createMovement = async (req, res) => {
     const { type, quantity, note } = req.body;
 
     // ולידציה: סוג תנועה מוכר, כמות שלמה שאינה אפס, והסימן תואם לסוג התנועה
-    // (withdrawal = הוצאה, שלילי; restock/return = הכנסה, חיובי; adjustment - כל כיוון)
-    if (!["withdrawal", "return", "restock", "adjustment"].includes(type)) {
+    // withdrawal - הוצאה בכמות שלילית; restock - הכנסה בכמות חיובית
+    if (!["withdrawal", "restock"].includes(type)) {
       return res.status(400).json({ message: "סוג תנועה לא תקין" });
     }
     if (!Number.isInteger(quantity) || quantity === 0) {
       return res.status(400).json({ message: "הכמות חייבת להיות מספר שלם שונה מאפס" });
     }
-    if ((type === "withdrawal" && quantity > 0) || ((type === "restock" || type === "return") && quantity < 0)) {
+    if ((type === "withdrawal" && quantity > 0) || (type === "restock" && quantity < 0)) {
       return res.status(400).json({ message: "כיוון הכמות אינו תואם לסוג התנועה" });
     }
 
@@ -207,33 +207,6 @@ const getAllMovements = async (req, res) => {
   }
 };
 
-// GET /api/products/:id/reconcile
-// (בונוס) משווה בין סכום כל התנועות ביומן לבין currentStock בפועל,
-// כדי לגלות סטייה/שיבוש בין השניים
-const reconcileProduct = async (req, res) => {
-  try {
-    const product = await Product.findById(req.params.id);
-    if (!product) {
-      return res.status(404).json({ message: "Product not found" });
-    }
-
-    const result = await StockMovement.aggregate([
-      { $match: { productId: product._id } },
-      { $group: { _id: null, total: { $sum: "$quantity" } } },
-    ]);
-
-    const sumOfMovements = result.length > 0 ? result[0].total : 0;
-
-    res.status(200).json({
-      currentStock: product.currentStock,
-      sumOfMovements,
-      isConsistent: sumOfMovements === product.currentStock,
-    });
-  } catch (error) {
-    res.status(500).json({ message: "Failed to reconcile product" });
-  }
-};
-
 module.exports = {
   getProducts,
   createProduct,
@@ -242,5 +215,4 @@ module.exports = {
   createMovement,
   getMovements,
   getAllMovements,
-  reconcileProduct,
 };

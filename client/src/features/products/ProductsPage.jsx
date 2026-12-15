@@ -22,7 +22,7 @@ function ProductsPage() {
   const { profile } = useProfile();
   const isAdmin = profile?.role === "admin";
 
-  // showAdd — האם מודאל ההוספה פתוח
+  // showAdd — האם מודאל ההוספת מוצר  פתוח
   const [showAdd, setShowAdd] = useState(false);
 
   // showStockUpdate — האם מודאל עדכון המלאי (הכנסה/לקיחה) פתוח
@@ -97,7 +97,11 @@ function ProductsPage() {
               variant="neutral"
               onClick={() => setShowAllMovements(true)}
             />
-            <Button label="דוח מלאי" variant="neutral" onClick={() => setShowInventoryReport(true)} />
+            <Button
+              label="דוח מלאי"
+              variant="neutral"
+              onClick={() => setShowInventoryReport(true)}
+            />
             <Button
               label="עדכון מלאי"
               variant="success"
@@ -126,7 +130,7 @@ function ProductsPage() {
             <input
               type="text"
               className="products-page__search"
-              placeholder="חיפוש מוצר לפי שם, מק&quot;ט או קטגוריה..."
+              placeholder='חיפוש מוצר לפי שם, מק"ט או קטגוריה...'
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -209,7 +213,10 @@ function ProductsPage() {
 
       {/* מודאל דוח מלאי נוכחי */}
       {showInventoryReport && (
-        <InventoryReportModal products={data} onClose={() => setShowInventoryReport(false)} />
+        <InventoryReportModal
+          products={data}
+          onClose={() => setShowInventoryReport(false)}
+        />
       )}
     </div>
   );

@@ -15,7 +15,13 @@ function useProducts() {
 
     try {
       const products = await fetchProducts();
-      setData(products);
+      // מיון מוצרים לפי שם בעברית, ולפי מק״ט כשיש שמות זהים
+      const sortedProducts = [...products].sort(
+        (a, b) =>
+          a.name.localeCompare(b.name, "he", { numeric: true }) ||
+          a.sku.localeCompare(b.sku, "he", { numeric: true })
+      );
+      setData(sortedProducts);
     } catch (err) {
       setError(err.message);
     } finally {

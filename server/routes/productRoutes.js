@@ -7,7 +7,6 @@ const {
   createMovement,
   getMovements,
   getAllMovements,
-  reconcileProduct,
 } = require("../controllers/productController");
 const authMiddleware = require("../middleware/authMiddleware");
 const requireAdmin = require("../middleware/requireAdmin");
@@ -30,6 +29,5 @@ router.get("/api/movements", getAllMovements);
 
 router.post("/api/products/:id/movement", createMovement);
 router.get("/api/products/:id/movements", getMovements);
-router.get("/api/products/:id/reconcile", reconcileProduct);
 
 module.exports = router;

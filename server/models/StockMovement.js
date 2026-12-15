@@ -17,10 +17,12 @@ const stockMovementSchema = new mongoose.Schema({
   },
   type: {
     type: String,
-    enum: ["withdrawal", "return", "restock", "adjustment"],
+    // withdrawal - הוצאה מהמלאי
+    // restock - הכנסה למלאי
+    enum: ["withdrawal", "restock"],
     required: true,
   },
-  // ערך מסומן (signed): שלילי ל-withdrawal/adjustment-out, חיובי ל-return/restock/adjustment-in
+  // כמות שלילית בהוצאה וחיובית בהכנסה
   quantity: {
     type: Number,
     required: true,

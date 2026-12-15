@@ -8,16 +8,14 @@ const resetPasswordEmailHtml = require("../utils/resetPasswordEmail");
 const SALT_ROUNDS = 10;
 const RESET_TOKEN_EXPIRES_MS = 60 * 60 * 1000; // שעה
 
-// מייצרת טוקן (JWT) עבור משתמש - משמש גם ברישום וגם בהתחברות
+// יצירת טוקן
 function generateToken(user) {
   return jwt.sign({ id: user._id, email: user.email }, process.env.JWT_SECRET, {
     expiresIn: "30d",
   });
 }
 
-// רישום משתמש חדש - מצפין (hash) את הסיסמה לפני שמירה ב-DB, לא שומרים סיסמה גלויה
-// בהצלחה מחזירים גם טוקן, כדי שהמשתמש ייכנס ישר לדף הבית בלי להתחבר שוב
-// רק מי שקיבל את קוד ההרשמה (REGISTER_CODE שב-.env) יכול להירשם
+// הרשמת משתמש
 const register = async (req, res) => {
   try {
     const { email, password, registerCode } = req.body;
@@ -49,8 +47,7 @@ const register = async (req, res) => {
   }
 };
 
-// כניסה למערכת - משווים את הסיסמה שהוזנה מול ה-hash השמור (bcrypt.compare),
-// ובהצלחה מחזירים טוקן (JWT) שהקליינט ישתמש בו בבקשות הבאות
+// התחברות למערכת
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -76,7 +73,7 @@ const login = async (req, res) => {
   }
 };
 
-// מחזירה את פרטי המשתמש המחובר (מייל + תאריך הרשמה) - מזוהה לפי req.user.id שהגיע מהטוקן
+// שליפת פרטי המשתמש
 const getMe = async (req, res) => {
   try {
     const user = await User.findById(req.user.id);
@@ -90,8 +87,7 @@ const getMe = async (req, res) => {
   }
 };
 
-// שכחתי סיסמה - מייצרת טוקן זמני ושולחת מייל עם לינק לאיפוס
-// מחזירים הודעת הצלחה גם אם המייל לא נמצא, כדי לא לחשוף אילו מיילים רשומים במערכת
+// שליחת קישור לאיפוס סיסמה
 const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
@@ -114,8 +110,7 @@ const forgotPassword = async (req, res) => {
   }
 };
 
-// איפוס סיסמה - מאתרים משתמש לפי הטוקן שבתוקף, מעדכנים סיסמה חדשה ומנקים את הטוקן
-// בהצלחה מחזירים טוקן התחברות רגיל, כדי שהמשתמש ייכנס ישר בלי להתחבר שוב
+// איפוס סיסמה
 const resetPassword = async (req, res) => {
   try {
     const { token } = req.params;

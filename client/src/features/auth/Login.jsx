@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, Navigate } from "react-router-dom";
 import useLogin from "../../hooks/auth/useLogin";
+import { isTokenValid } from "../../services/authHeaders";
 import Button from "../../ui/Button";
 import PasswordInput from "../../ui/PasswordInput";
 import logo from "../../assets/logoText.png";
@@ -12,6 +13,10 @@ function Login() {
   const [password, setPassword] = useState("");
   const { login, isLoading, error } = useLogin();
   const navigate = useNavigate();
+
+  if (isTokenValid()) {
+    return <Navigate to="/" replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
